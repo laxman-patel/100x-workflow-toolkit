@@ -1,0 +1,519 @@
+{
+  "workflow-1768465561818": {
+    "success": true,
+    "data": {
+      "success": true,
+      "rootTweet": {
+        "tweetId": "2011162279719358662",
+        "url": "https://x.com/fermatslibrary/status/2011162279719358662",
+        "authorHandle": "fermatslibrary",
+        "authorName": "Fermat's Library",
+        "timestamp": "2026-01-13T19:43:47.000Z",
+        "text": "At its peak, the Apollo program was consuming 60% of all chips manufactured in the United States.",
+        "metrics": {
+          "replies": 336,
+          "reposts": 519,
+          "likes": 126,
+          "views": 348
+        },
+        "mediaUrls": [
+          "https://pbs.twimg.com/media/G-kVb3WXMAAOoyV?format=jpg&name=small",
+          "https://pbs.twimg.com/media/Gg8IKn8XQAACkPV?format=png&name=small",
+          "https://pbs.twimg.com/media/G-mc5oyawAA63DW?format=jpg&name=small",
+          "https://pbs.twimg.com/media/G-mgTBjawAE5ROO?format=jpg&name=small",
+          "blob:https://x.com/d15ac0c8-3f91-479c-8910-acee296fb0ac",
+          "https://pbs.twimg.com/media/G-mtTo1bkAAxlL6?format=jpg&name=small",
+          "https://pbs.twimg.com/media/G-meDjsa4AAniJh?format=jpg&name=small"
+        ]
+      },
+      "replies": [
+        {
+          "tweetId": "2011466685174431996",
+          "url": "https://x.com/FutureJurvetson/status/2011466685174431996",
+          "authorHandle": "FutureJurvetson",
+          "authorName": "Steve Jurvetson",
+          "timestamp": "2026-01-13T19:43:47.000Z",
+          "text": "16h America won the space race because of superiority in compute from an early bet on the integrated circuit (IC). The Lunar Module guidance computer was the first IC-based computer, and the first contracting award of the Apollo program in 1962. By 1963, Apollo consumed 60% of global IC production.  It was essential for real-time trajectory calculations for rendezvous, an essential capability for our lunar mission plans. I have the LM guidance computer from",
+          "metrics": {
+            "replies": 16,
+            "reposts": 1962,
+            "likes": 1963,
+            "views": 60
+          },
+          "media": []
+        },
+        {
+          "tweetId": "1877730433766764794",
+          "url": "https://x.com/3CX/status/1877730433766764794/analytics",
+          "authorHandle": "3CX",
+          "authorName": "3CX",
+          "timestamp": "2026-01-14T15:53:23.000Z",
+          "text": "The affordable on-prem or hosted PBX solution Beyond legacy systems and pricing with 3CX’s scalable PBX From 3cx.com",
+          "metrics": {
+            "replies": 1,
+            "reposts": 2000,
+            "likes": 10000,
+            "views": 37000000
+          },
+          "media": []
+        },
+        {
+          "tweetId": "2011311267055878577",
+          "url": "https://x.com/ILA_NewsX/status/2011311267055878577",
+          "authorHandle": "ILA_NewsX",
+          "authorName": "I Love America News",
+          "timestamp": "2026-01-14T05:35:49.000Z",
+          "text": "Jan 14 We can do it again.",
+          "metrics": {
+            "replies": 2,
+            "reposts": 13,
+            "likes": 192,
+            "views": 14000
+          },
+          "media": []
+        },
+        {
+          "tweetId": "2011314960669069618",
+          "url": "https://x.com/Dogetothemoon/status/2011314960669069618",
+          "authorHandle": "Dogetothemoon",
+          "authorName": "Doge Tipping",
+          "timestamp": "2026-01-14T05:50:29.000Z",
+          "text": "Jan 14 And Starship is way bigger than that!",
+          "metrics": {
+            "replies": 5,
+            "reposts": 3,
+            "likes": 95,
+            "views": 13000
+          },
+          "media": []
+        },
+        {
+          "tweetId": "2011314321423499552",
+          "url": "https://x.com/Believer_inweb3/status/2011314321423499552",
+          "authorHandle": "Believer_inweb3",
+          "authorName": "BΞLIEVΞR",
+          "timestamp": "2026-01-14T05:47:57.000Z",
+          "text": "Jan 14 When people say ‘we used to do big things,’ this is what they mean. GIF",
+          "metrics": { "replies": 3, "reposts": 57, "likes": 5, "views": 3000 },
+          "media": []
+        },
+        {
+          "tweetId": "2011314092817203659",
+          "url": "https://x.com/Believer_inweb3/status/2011314092817203659",
+          "authorHandle": "Believer_inweb3",
+          "authorName": "BΞLIEVΞR",
+          "timestamp": "2026-01-14T05:47:02.000Z",
+          "text": "Jan 14 Today we argue over compute budgets. Back then, they just took the supply.",
+          "metrics": {
+            "replies": 1,
+            "reposts": 160,
+            "likes": 7,
+            "views": 1000
+          },
+          "media": []
+        },
+        {
+          "tweetId": "2011164042073948453",
+          "url": "https://x.com/vitorpy/status/2011164042073948453",
+          "authorHandle": "vitorpy",
+          "authorName": "vitorpy",
+          "timestamp": "2026-01-13T19:50:47.000Z",
+          "text": "Jan 14 The AI datacenter of the 1960s.",
+          "metrics": { "replies": 2, "reposts": 50, "likes": 8, "views": 4000 },
+          "media": []
+        },
+        {
+          "tweetId": "2011313906938224687",
+          "url": "https://x.com/Believer_inweb3/status/2011313906938224687",
+          "authorHandle": "Believer_inweb3",
+          "authorName": "BΞLIEVΞR",
+          "timestamp": "2026-01-14T05:46:18.000Z",
+          "text": "Jan 14 Imagine one company using more than half of all laptops produced nationwide  that was Apollo.",
+          "metrics": {
+            "replies": 1,
+            "reposts": 143,
+            "likes": 5,
+            "views": 7000
+          },
+          "media": []
+        },
+        {
+          "tweetId": "2011323963230793767",
+          "url": "https://x.com/herbertyang/status/2011323963230793767",
+          "authorHandle": "herbertyang",
+          "authorName": "Herbert Yang",
+          "timestamp": "2026-01-14T06:26:16.000Z",
+          "text": "Jan 14 That would be an unthinkable feat in 2026 … no wonder Apollo could succeed",
+          "metrics": {
+            "replies": 2026,
+            "reposts": 37,
+            "likes": 3,
+            "views": 9000
+          },
+          "media": []
+        },
+        {
+          "tweetId": "2011360862087401838",
+          "url": "https://x.com/GeringerAdam/status/2011360862087401838",
+          "authorHandle": "ILA_NewsX",
+          "authorName": "I Love America News",
+          "timestamp": "2026-01-14T05:35:49.000Z",
+          "text": "Jan 14 We can do it again.",
+          "metrics": {
+            "replies": 2,
+            "reposts": 13,
+            "likes": 192,
+            "views": 14000
+          },
+          "media": []
+        },
+        {
+          "tweetId": "2011549008255213949",
+          "url": "https://x.com/hedra_labs/status/2011549008255213949/analytics",
+          "authorHandle": "Dogetothemoon",
+          "authorName": "Doge Tipping",
+          "timestamp": "2026-01-14T05:50:29.000Z",
+          "text": "Jan 14 And Starship is way bigger than that!",
+          "metrics": {
+            "replies": 5,
+            "reposts": 3,
+            "likes": 95,
+            "views": 13000
+          },
+          "media": []
+        },
+        {
+          "tweetId": "2011316222051410194",
+          "url": "https://x.com/Queenxrypt/status/2011316222051410194",
+          "authorHandle": "Believer_inweb3",
+          "authorName": "BΞLIEVΞR",
+          "timestamp": "2026-01-14T05:47:57.000Z",
+          "text": "Jan 14 When people say ‘we used to do big things,’ this is what they mean. GIF",
+          "metrics": { "replies": 3, "reposts": 57, "likes": 5, "views": 3000 },
+          "media": []
+        },
+        {
+          "tweetId": "2011313083743166877",
+          "url": "https://x.com/bluzabs_/status/2011313083743166877",
+          "authorHandle": "Believer_inweb3",
+          "authorName": "BΞLIEVΞR",
+          "timestamp": "2026-01-14T05:50:29.000Z",
+          "text": "Jan 14 When people say ‘we used to do big things,’ this is what they mean. GIF",
+          "metrics": { "replies": 3, "reposts": 57, "likes": 5, "views": 3000 },
+          "media": []
+        },
+        {
+          "tweetId": "2011604759581766116",
+          "url": "https://x.com/brickmack/status/2011604759581766116",
+          "authorHandle": "Believer_inweb3",
+          "authorName": "BΞLIEVΞR",
+          "timestamp": "2026-01-14T05:47:57.000Z",
+          "text": "Jan 14 Today we argue over compute budgets. Back then, they just took the supply.",
+          "metrics": {
+            "replies": 1,
+            "reposts": 160,
+            "likes": 7,
+            "views": 1000
+          },
+          "media": []
+        },
+        {
+          "tweetId": "2011329274318627017",
+          "url": "https://x.com/Starlight_Scrib/status/2011329274318627017",
+          "authorHandle": "vitorpy",
+          "authorName": "vitorpy",
+          "timestamp": "2026-01-14T05:47:02.000Z",
+          "text": "Jan 14 The AI datacenter of the 1960s.",
+          "metrics": { "replies": 2, "reposts": 50, "likes": 8, "views": 4000 },
+          "media": []
+        },
+        {
+          "tweetId": "2011312495936618841",
+          "url": "https://x.com/Emilia__writes/status/2011312495936618841",
+          "authorHandle": "Believer_inweb3",
+          "authorName": "BΞLIEVΞR",
+          "timestamp": "2026-01-13T19:50:47.000Z",
+          "text": "Jan 14 Imagine one company using more than half of all laptops produced nationwide  that was Apollo.",
+          "metrics": {
+            "replies": 1,
+            "reposts": 143,
+            "likes": 5,
+            "views": 7000
+          },
+          "media": []
+        },
+        {
+          "tweetId": "2011337265533116431",
+          "url": "https://x.com/mathemetica/status/2011337265533116431",
+          "authorHandle": "Queenxrypt",
+          "authorName": "Vee",
+          "timestamp": "2026-01-14T05:55:30.000Z",
+          "text": "Jan 14 Wow",
+          "metrics": { "replies": 1, "reposts": 6, "likes": 3, "views": 5000 },
+          "media": []
+        },
+        {
+          "tweetId": "2011312733183259083",
+          "url": "https://x.com/SnowballTrigger/status/2011312733183259083",
+          "authorHandle": "bluzabs_",
+          "authorName": "Bluz ABS",
+          "timestamp": "2026-01-14T05:43:02.000Z",
+          "text": "Jan 14 Wow, that really shows how massive and resource intensive the Apollo program was!",
+          "metrics": { "replies": 1, "reposts": 40, "likes": 5, "views": 1000 },
+          "media": []
+        },
+        {
+          "tweetId": "2011221342436409700",
+          "url": "https://x.com/Fintech03/status/2011221342436409700",
+          "authorHandle": "brickmack",
+          "authorName": "Mack Crawford",
+          "timestamp": "2026-01-15T01:02:03.000Z",
+          "text": "And almost all of the rest was for ICBMs",
+          "metrics": { "replies": 0, "reposts": 0, "likes": 0, "views": 0 },
+          "media": []
+        },
+        {
+          "tweetId": "2002919014813585566",
+          "url": "https://x.com/TheXAdsGuy/status/2002919014813585566/analytics",
+          "authorHandle": "Starlight_Scrib",
+          "authorName": "Srishti ",
+          "timestamp": "2026-01-14T06:47:22.000Z",
+          "text": "Jan 14 The computers were the size of entire rooms, too. The Apollo mission was no joke.",
+          "metrics": { "replies": 1, "reposts": 4, "likes": 46, "views": 1000 },
+          "media": []
+        }
+      ],
+      "total_replies": 20,
+      "tabId": 152865922
+    },
+    "error": "",
+    "hint": "",
+    "metadata": {
+      "executionTime": 49123,
+      "workflowId": "019bc0b2-df71-7543-8b83-06a05be59538",
+      "workflowName": "x.com/thread/extract",
+      "executionMode": "id",
+      "inputsProvided": ["tabId"],
+      "timestamp": "2026-01-15T08:26:50.948Z",
+      "dataType": "object",
+      "dataShape": "object",
+      "isString": false,
+      "isFormatted": false,
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether extraction succeeded"
+          },
+          "rootTweet": {
+            "type": "object",
+            "description": "Extracted root tweet with all metadata",
+            "properties": {
+              "tweetId": { "type": "string" },
+              "url": { "type": "string" },
+              "authorHandle": { "type": "string" },
+              "authorName": { "type": "string" },
+              "timestamp": { "type": "string" },
+              "text": { "type": "string" },
+              "metrics": {
+                "type": "object",
+                "properties": {
+                  "replies": { "type": "number" },
+                  "reposts": { "type": "number" },
+                  "likes": { "type": "number" },
+                  "views": { "type": "number" }
+                }
+              },
+              "mediaUrls": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "replies": {
+            "type": "array",
+            "description": "Array of extracted reply tweets (filtered, no Ads)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tweetId": { "type": "string" },
+                "url": { "type": "string" },
+                "authorHandle": { "type": "string" },
+                "authorName": { "type": "string" },
+                "timestamp": { "type": "string" },
+                "text": { "type": "string" },
+                "metrics": {
+                  "type": "object",
+                  "properties": {
+                    "replies": { "type": "number" },
+                    "reposts": { "type": "number" },
+                    "likes": { "type": "number" },
+                    "views": { "type": "number" }
+                  }
+                },
+                "media": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+          "total_replies": {
+            "type": "number",
+            "description": "Total number of replies extracted (after filtering)"
+          },
+          "tabId": {
+            "type": "number",
+            "description": "Browser tab ID used for extraction"
+          },
+          "error": {
+            "type": "string",
+            "description": "Error message if success is false"
+          }
+        },
+        "required": ["success"]
+      },
+      "schemaValidation": {
+        "valid": true,
+        "dataType": "object",
+        "dataShape": "object",
+        "schemaExpected": "object",
+        "mismatchDetails": ""
+      },
+      "typeHint": "Output is an object with keys: success, rootTweet, replies, total_replies, tabId",
+      "executionProgress": [
+        {
+          "step": "workflow_start",
+          "timestamp": 1768465562656,
+          "variables": {
+            "workflowId": "019bc0b2-df71-7543-8b83-06a05be59538",
+            "workflowName": "x.com/thread/extract"
+          }
+        },
+        {
+          "step": "inputs_serialized",
+          "timestamp": 1768465562657,
+          "variables": {
+            "inputs": { "tabId": 152865922 },
+            "inputsCode": "{tabId: 152865922}"
+          }
+        },
+        {
+          "step": "code_prepared",
+          "timestamp": 1768465562657,
+          "variables": { "codeLength": 4269 }
+        },
+        { "step": "execution_start", "timestamp": 1768465562657 },
+        {
+          "step": "execution_complete",
+          "timestamp": 1768465610948,
+          "variables": { "resultType": "object" }
+        }
+      ],
+      "performanceMetrics": {
+        "timeouts": {
+          "occurred": false,
+          "timeoutDuration": 900000,
+          "operationsBeforeTimeout": 0
+        },
+        "performance": {
+          "slowestOperation": "code_execution",
+          "slowestOperationTime": 48290.09999999404,
+          "stepsPerSecond": 0.10353724648905836
+        },
+        "parseTime": 0.10000000894069672,
+        "interpretTime": 48290.09999999404,
+        "totalExecutionTime": 48291.79999999702,
+        "capabilityExecutionTime": 48284.5
+      },
+      "consoleOutput": [
+        {
+          "type": "log",
+          "args": ["Starting x.com/thread/extract L1 composed workflow"],
+          "timestamp": 1768465562661
+        },
+        {
+          "type": "log",
+          "args": [
+            "Inputs - tabId:",
+            152865922,
+            "tweetUrl:",
+            null,
+            "maxReplies:",
+            50
+          ],
+          "timestamp": 1768465562662
+        },
+        {
+          "type": "log",
+          "args": ["Extracting root tweet..."],
+          "timestamp": 1768465562662
+        },
+        {
+          "type": "log",
+          "args": [
+            "[CAPABILITY CALL] workflow_execute",
+            "Input: {\"workflowName\":\"x.com/tweet/extract\",\"tabId\":152865922,\"context\":\"tab-document\",\"inputs\":{\"tabId\":152865922}}"
+          ],
+          "timestamp": 1768465562662
+        },
+        {
+          "type": "log",
+          "args": [
+            "[CAPABILITY RESULT] workflow_execute",
+            "Output: {success: boolean, tweet: {tweetId: string, url: string, authorHandle: string, authorName: string, timestamp: string}, tabId: number, pageUrl: string}"
+          ],
+          "timestamp": 1768465563517
+        },
+        {
+          "type": "log",
+          "args": ["Root tweet extraction result:", "object", true],
+          "timestamp": 1768465563517
+        },
+        {
+          "type": "log",
+          "args": ["Extracting replies with max_replies:", 50],
+          "timestamp": 1768465563518
+        },
+        {
+          "type": "log",
+          "args": [
+            "[CAPABILITY CALL] workflow_execute",
+            "Input: {\"workflowName\":\"x.com/tweet/replies/extract\",\"tabId\":152865922,\"context\":\"tab-document\",\"inputs\":{\"tabId\":152865922,\"max_replies\":50,\"scroll\":true}}"
+          ],
+          "timestamp": 1768465563518
+        },
+        {
+          "type": "log",
+          "args": [
+            "[CAPABILITY RESULT] workflow_execute",
+            "Output: {success: boolean, replies: array[20]<{tweetId: string, url: string, authorHandle: string, authorName: string, timestamp: string}>, total_extracted: number, tabId: number, pageUrl: string}"
+          ],
+          "timestamp": 1768465610947
+        },
+        {
+          "type": "log",
+          "args": ["Replies extraction result:", "object", true],
+          "timestamp": 1768465610947
+        },
+        {
+          "type": "log",
+          "args": ["Filtered replies:", 20, "→", 20, "(removed", 0, "ads)"],
+          "timestamp": 1768465610947
+        },
+        {
+          "type": "log",
+          "args": ["Thread extraction completed successfully"],
+          "timestamp": 1768465610947
+        },
+        {
+          "type": "log",
+          "args": ["Root tweet:", "✓"],
+          "timestamp": 1768465610947
+        },
+        {
+          "type": "log",
+          "args": ["Replies extracted:", 20],
+          "timestamp": 1768465610947
+        }
+      ]
+    },
+    "_duration": 49125,
+    "_variableName": "workflow-1768465561818"
+  }
+}
