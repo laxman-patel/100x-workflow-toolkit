@@ -1,0 +1,44 @@
+Domain,Level,Workflow Name,Description,Status
+tinder.com,L0,app/open,Open Tinder web app shell (ensure logged-in or detect login wall),Not Made
+tinder.com,L0,auth/status/check,Detect login/captcha/interstitial state and return state flags,Not Made
+tinder.com,L0,recs/open,Open recommendations/swipe view via URL-first (/app/recs) else UI fallback,Not Made
+tinder.com,L0,recs/card/extract-active,Extract the currently visible profile card (name, age, bio, photos count, distance if present),Not Made
+tinder.com,L0,recs/action/like,Perform Like on current card (click Like button or hotkey),Not Made
+tinder.com,L0,recs/action/nope,Perform Nope on current card (click Nope button or hotkey),Not Made
+tinder.com,L0,recs/action/superlike,Perform Super Like on current card (if available),Not Made
+tinder.com,L0,recs/action/rewind,Perform Rewind (if available),Not Made
+tinder.com,L0,recs/deck/extract-batch,Scroll/iterate and extract top N encountered cards with dedupe,Not Made
+tinder.com,L0,matches/open,Open matches/messages inbox via URL-first (/app/messages) else UI fallback,Not Made
+tinder.com,L0,matches/list/extract,Extract match list (matchId/name/lastMessage/snippet/unread),Not Made
+tinder.com,L0,conversation/open,Open a conversation thread by matchId or by clicking match item (active tab if matchId missing),Not Made
+tinder.com,L0,conversation/messages/extract,Extract last N messages in open conversation (id/author/text/time),Not Made
+tinder.com,L0,conversation/message/send,Send a message in the open conversation,Not Made
+tinder.com,L0,profile/self/open,Open My Profile/Settings (/app/profile) else UI fallback,Not Made
+tinder.com,L0,profile/self/extract,Extract account basics (name, age, bio, distance prefs if visible),Not Made
+tinder.com,L0,likes-you/open,Open Likes You page (/app/likes-you) and detect paywall/blur,Not Made
+tinder.com,L1,recs/swipe-until-match,Open recs and like/nope until match occurs or maxSwipes hit,Not Made
+tinder.com,L1,recs/collect-and-swipe,Extract active card then swipe (store decisions + extracted fields),Not Made
+tinder.com,L1,matches/export-recent,Open inbox and export recent matches + last message snippet,Not Made
+tinder.com,L1,conversation/full-thread,Open conversation and extract full thread (paged/scroll),Not Made
+tinder.com,L1,outreach/send-to-matches,Loop matches list and send a templated message to top K,Not Made
+bumble.com,L0,app/open,Open Bumble web app shell (/app) and detect login/captcha/interstitial,Not Made
+bumble.com,L0,auth/status/check,Detect login/captcha/blocked state and return flags,Not Made
+bumble.com,L0,mode/select,Select mode (Date/BFF/Bizz) if prompt appears (UI fallback),Not Made
+bumble.com,L0,encounters/open,Open encounters/swipe-like view (URL-first if route discovered; else UI navigate from shell),Not Made
+bumble.com,L0,encounters/card/extract-active,Extract currently visible profile card (name/age/bio/photos count/badges),Not Made
+bumble.com,L0,encounters/action/like,Perform Like on current card (click Like),Not Made
+bumble.com,L0,encounters/action/nope,Perform Nope on current card (click Dislike),Not Made
+bumble.com,L0,encounters/action/superlike,Perform SuperSwipe/Super Like if available,Not Made
+bumble.com,L0,encounters/deck/extract-batch,Iterate and extract top N encountered cards with dedupe,Not Made
+bumble.com,L0,connections/open,Open connections/matches list (discover route or UI),Not Made
+bumble.com,L0,connections/list/extract,Extract connections list (matchId/name/snippet/unread/expiry timers if visible),Not Made
+bumble.com,L0,conversation/open,Open conversation by matchId or click list item (active tab if matchId missing),Not Made
+bumble.com,L0,conversation/messages/extract,Extract last N messages in open conversation (id/author/text/time),Not Made
+bumble.com,L0,conversation/message/send,Send message in open conversation,Not Made
+bumble.com,L0,profile/self/open,Open self profile/settings (discover route or UI),Not Made
+bumble.com,L0,profile/self/extract,Extract account basics (name/bio/filters if visible),Not Made
+bumble.com,L1,encounters/swipe-until-match,Open encounters and like/nope until match or maxSwipes hit,Not Made
+bumble.com,L1,encounters/collect-and-swipe,Extract active card then swipe (store decision + extracted fields),Not Made
+bumble.com,L1,connections/export-recent,Open connections and export recent matches + snippet/unread,Not Made
+bumble.com,L1,conversation/full-thread,Open conversation and extract full thread (scroll/paginate),Not Made
+bumble.com,L1,outreach/send-to-matches,Loop connections list and send templated message to top K,Not Made

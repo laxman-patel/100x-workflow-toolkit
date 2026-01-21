@@ -83,11 +83,14 @@ Inputs:
 - `asin` (string, optional)
 - `productUrl` (string, optional)
 - `tabId` (string, optional)
+- `useActiveTabIfMissing` (boolean, optional, default true)
 
 Preconditions:
-- Require `asin` or `productUrl`.
+- Require `asin` or `productUrl`, or use active tab when both missing.
 
 Method:
+- If `asin` and `productUrl` are both missing and `useActiveTabIfMissing` true: use active tab, read `pageUrl`, infer `asin` from `/dp/<asin>` or `/gp/product/<asin>`, and treat `pageUrl` as `productUrl` if it is already a product page.
+- If `asin` still missing after inference, fail with clear error.
 - Resolve canonical URL:
   - If `asin`: `https://www.amazon.com/dp/<asin>`
   - Else: normalize `productUrl` to clean canonical form `https://www.amazon.com/dp/<asin>` if ASIN parseable; strip `/ref=` and query when safe.
@@ -115,15 +118,18 @@ Inputs:
 - `asin` (string, optional)
 - `productUrl` (string, optional)
 - `tabId` (string, optional)
+- `useActiveTabIfMissing` (boolean, optional, default true)
 - `maxReviews` (number, optional, default 50)
 - `pageMax` (number, optional, default 3)
 - `sortBy` (string, optional, default "recent")  // use Amazon-supported values when detectable
 
 Preconditions:
-- Require `asin` or `productUrl`.
+- Require `asin` or `productUrl`, or use active tab when both missing.
 
 Method:
-- Resolve `asin`.
+- If `asin` and `productUrl` are both missing and `useActiveTabIfMissing` true: use active tab, read `pageUrl`, infer `asin` from `/dp/<asin>` or `/gp/product/<asin>` or `/product-reviews/<asin>`.
+- If `asin` still missing after inference, fail with clear error.
+- Resolve `asin` (prefer direct input; if `productUrl` is provided, parse from URL).
 - URL-first navigate to `https://www.amazon.com/product-reviews/<asin>?sortBy=<sortBy>&reviewerType=all_reviews&pageNumber=1`
 - Verify by presence of `[data-hook="review"]`.
 - For pageNumber 1..`pageMax`:
@@ -148,40 +154,6 @@ Failure:
 
 ---
 
-Create workflow name: `amazon.com/product/qa/extract` (L0)
-
-Goal: Extract product Q&A via the Q&A route and scroll-stability.
-
-Inputs:
-- `asin` (string, optional)
-- `productUrl` (string, optional)
-- `tabId` (string, optional)
-- `maxItems` (number, optional, default 50)
-- `stableRounds` (number, optional, default 3)
-
-Preconditions:
-- Require `asin` or `productUrl`.
-
-Method:
-- Resolve `asin`.
-- URL-first navigate to `https://www.amazon.com/ask/questions/asin/<asin>/`
-- Verify by URL contains `/ask/questions/asin/` and page shows Q&A containers (best-effort).
-- Scroll-with-stability loop; each iteration does one `workflow_execute` bulk extraction of visible Q&A items:
-  - `questionText` (required)
-  - `questionUrl` (if present)
-  - `answerCount` (best-effort)
-  - `topAnswer` (best-effort)
-- Dedupe by `questionUrl` else normalized `questionText`. Stop when stable `stableRounds` or hit `maxItems`.
-
-Return:
-- `{ success:boolean, tabId:string, pageUrl:string, asin:string, items:Array<{ questionText:string, questionUrl?:string, answerCount?:number, topAnswer?:string }>, fetchedCount:number }`
-
-Failure:
-- `{ success:false, error:string, tabId?:string, actualUrl?:string }`
-
-
----
-
 Create workflow name: `amazon.com/seller/extract` (L0)
 
 Goal: Extract offer/seller list using the offer-listing route.
@@ -190,12 +162,15 @@ Inputs:
 - `asin` (string, optional)
 - `productUrl` (string, optional)
 - `tabId` (string, optional)
+- `useActiveTabIfMissing` (boolean, optional, default true)
 - `maxOffers` (number, optional, default 20)
 
 Preconditions:
-- Require `asin` or `productUrl`.
+- Require `asin` or `productUrl`, or use active tab when both missing.
 
 Method:
+- If `asin` and `productUrl` are both missing and `useActiveTabIfMissing` true: use active tab, read `pageUrl`, infer `asin` from `/dp/<asin>` or `/gp/product/<asin>` or `/gp/offer-listing/<asin>`.
+- If `asin` still missing after inference, fail with clear error.
 - Resolve `asin`.
 - URL-first navigate to `https://www.amazon.com/gp/offer-listing/<asin>`
 - Verify by URL contains `offer-listing` and offer rows present (best-effort).
@@ -217,14 +192,19 @@ Create workflow name: `amazon.com/cart/add` (L0)
 Goal: Add an ASIN to cart using the canonical add-to-cart URL when possible.
 
 Inputs:
-- `asin` (string, required)
+- `asin` (string, optional)
+- `productUrl` (string, optional)
 - `quantity` (number, optional, default 1)
 - `tabId` (string, optional)
+- `useActiveTabIfMissing` (boolean, optional, default true)
 
 Preconditions:
-- May require login/captcha/address; workflow must detect and fail gracefully.
+- Require `asin` or `productUrl`, or use active tab when both missing. May require login/captcha/address.
 
 Method:
+- If `asin` and `productUrl` are both missing and `useActiveTabIfMissing` true: use active tab, read `pageUrl`, infer `asin` from `/dp/<asin>` or `/gp/product/<asin>`.
+- If `asin` still missing after inference, fail with clear error.
+- Resolve `asin` (prefer direct input; if `productUrl` is provided, parse from URL).
 - Tab: reuse `tabId` else find existing `amazon.com/*` tab else create.
 - URL-first navigate to `https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=<asin>&Quantity.1=<quantity>`
 - Verify success by cart page URL (e.g. contains `/gp/cart/`) OR DOM shows cart contents / confirmation (best-effort).
@@ -247,14 +227,18 @@ Create workflow name: `amazon.com/wishlist/add` (L0)
 Goal: Add an ASIN to wishlist (UI-first; URL-only if a reliable route is detected).
 
 Inputs:
-- `asin` (string, required)
+- `asin` (string, optional)
+- `productUrl` (string, optional)
 - `wishlistName` (string, optional)
 - `tabId` (string, optional)
+- `useActiveTabIfMissing` (boolean, optional, default true)
 
 Preconditions:
-- Likely requires login; must detect login wall.
+- Require `asin` or `productUrl`, or use active tab when both missing. Likely requires login.
 
 Method:
+- If `asin` and `productUrl` are both missing and `useActiveTabIfMissing` true: use active tab, read `pageUrl`, infer `asin` from `/dp/<asin>` or `/gp/product/<asin>`.
+- If `asin` still missing after inference, fail with clear error.
 - Navigate URL-first to canonical product page `https://www.amazon.com/dp/<asin>` (clean URL).
 - Verify product page via `#productTitle`.
 - Minimal UI:
@@ -274,29 +258,30 @@ Failure:
 
 Create workflow name: `amazon.com/product/comprehensive` (L1)
 
-Goal: Get product details + reviews + Q&A with URL-first subflows.
+Goal: Get product details + reviews with URL-first subflows.
 
 Inputs:
 - `asin` (string, optional)
 - `productUrl` (string, optional)
 - `tabId` (string, optional)
 - `maxReviews` (number, optional, default 50)
-- `maxQaItems` (number, optional, default 50)
 
 Preconditions:
-- Require `asin` or `productUrl`.
+- Require `asin` or `productUrl`, or use `tabId` when both missing.
 
 Method:
-- Resolve a single `asin` identity (parse from URL if needed).
-- Compose existing L0 workflows only.
+- If `asin` and `productUrl` are both missing: require `tabId`, read `pageUrl` from that tab, and infer `asin` from `/dp/<asin>` or `/gp/product/<asin>`.
+- If `asin` still missing after inference, fail with clear error.
+- Compose existing L0 workflows only and pass inputs explicitly:
+  - `product/extract` gets `{ asin, productUrl, tabId }`
+  - `product/reviews/extract` gets `{ asin, productUrl, tabId, maxReviews }`
 
 Compose:
 - `@workflow:amazon.com/product/extract`
 - `@workflow:amazon.com/product/reviews/extract`
-- `@workflow:amazon.com/product/qa/extract`
 
 Return:
-- `{ success:boolean, tabId:string, pageUrl:string, asin:string, product:{...}, reviews:{ reviews:[] }, qa:{ items:[] } }`
+- `{ success:boolean, tabId:string, pageUrl:string, asin:string, product:{...}, reviews:{ reviews:[] } }`
 
 Failure:
 - `{ success:false, error:string, tabId?:string, actualUrl?:string, debug?:{ step?:string } }`
@@ -320,6 +305,10 @@ Preconditions:
 
 Method:
 - Search via URL params, extract results in one pass, pick top N unique ASINs, then call product extract per ASIN.
+- Compose existing L0 workflows only and pass inputs explicitly:
+  - `search/execute` gets `{ query, page: 1, category, sort, tabId }`
+  - `search/results/extract` gets `{ tabId, maxItems: topN }`
+  - `product/extract` gets `{ asin, productUrl, tabId }` for each selected item (prefer `asin` from results).
 
 Compose:
 - `@workflow:amazon.com/search/execute`
@@ -340,27 +329,32 @@ Create workflow name: `amazon.com/price-tracker/setup` (L2)
 Goal: Sample prices for multiple ASINs across time, persist history, and render a dashboard.
 
 Inputs:
-- `asins` (string[], required)
+- `asins` (string[], optional)
 - `sampleCount` (number, optional, default 5)
 - `delaySeconds` (number, optional, default 10)
 - `persistKey` (string, optional, default "amazon_price_tracker")
 - `tabId` (string, optional)
 
 Preconditions:
-- Amazon pages accessible; must handle captcha/login gracefully.
+- Require `asins` or use `tabId` when missing. Amazon pages accessible; must handle captcha/login gracefully.
 
 Method:
+- If `asins` missing/empty: require `tabId`, read `pageUrl` from that tab, infer a single ASIN from `/dp/<asin>` or `/gp/product/<asin>`, then set `asins = [asin]`.
+- If ASIN still missing after inference, fail with clear error.
 - Validate: `asins.length>0`; cap `sampleCount` <= 10; cap `delaySeconds` <= 60.
 - For each sample:
-  - For each asin: call `@workflow:amazon.com/product/extract` (clean `/dp/<asin>` URL).
+  - For each asin: call `@workflow:amazon.com/product/extract` with `{ asin }` (let L0 manage tabs).
   - Record `{ asin, ts, price.amount, price.currency, price.raw, title, canonicalUrl }` even if price missing.
   - Dedupe by `(asin, ts)`.
   - Wait `delaySeconds` best-effort (if unsupported, skip and note in debug).
 - Persist merged history into extension storage under `persistKey` (merge by `asin`, append by `ts`, keep last N samples).
 - Deterministic synthesis (no extra AI calls): per ASIN compute `current/min/max/changeAbs/changePct/lastChecked`, and portfolio KPIs.
+- Compose existing L0 workflows only and pass inputs explicitly:
+  - `product/extract` gets `{ asin }` for each ASIN sample (omit `tabId` to avoid tab churn).
 
 Compose:
 - `@workflow:amazon.com/product/extract`
+
 
 Return:
 - `{ success:boolean, tabId:string, pageUrl:string, trackedCount:number, history:Array<{ asin:string, ts:string, price?:{ amount?:number, currency?:string, raw?:string }, title?:string, canonicalUrl?:string }>, summary:Array<{ asin:string, title?:string, canonicalUrl?:string, current?:number, min?:number, max?:number, changeAbs?:number, changePct?:number, lastChecked?:string }>, debug?:{ sampleCount:number, delaySeconds:number, persisted?:boolean } }`

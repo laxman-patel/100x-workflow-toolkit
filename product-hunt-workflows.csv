@@ -1,0 +1,12 @@
+level,workflow_path,task,inputs,outputs
+L0,producthunt.com/page/open,Open a Product Hunt URL and detect page type,url,"loaded_url,page_type"
+L0,producthunt.com/posts/makers-hunter/extract,"From a launch post page, collect Maker and Hunter profile URLs",launch_url,"launch_url,hunter_profile_url,maker_profile_urls[]"
+L0,producthunt.com/posts/comments/extract,"From a launch post page, collect all comment author profile URLs","launch_url,max_comments","launch_url,commentator_profile_urls[]"
+L0,producthunt.com/forums/thread/participants/extract,"From a forum thread, collect creator + all reply author profile URLs","forum_thread_url,max_replies","thread_url,creator_profile_url,commentator_profile_urls[]"
+L0,producthunt.com/p/product-forum/threads/extract,"From a product forum tab, collect forum thread URLs","product_forum_url,max_threads","product_forum_url,thread_urls[]"
+L0,producthunt.com/users/profile/enrich/extract,"From a user profile, extract tick/badge status + Twitter/LinkedIn/Website links",profile_url,"profile_url,display_name,username,tick_status,twitter_url,linkedin_url,website_url"
+L1,producthunt.com/posts/people/aggregate,Combine makers+hunter+launch commentators into a unique people list with roles,"launch_url,max_comments","launch_url,people[{profile_url,roles[]}]"
+L1,producthunt.com/forums/thread/people/aggregate,Combine forum creator+commentators into a unique people list with roles,"forum_thread_url,max_replies","thread_url,people[{profile_url,roles[]}]"
+L1,producthunt.com/p/product-forum/people/aggregate,Threads -> participants across a product forum tab (creators + commentators),"product_forum_url,max_threads,max_replies","product_forum_url,people[{profile_url,roles[]}]"
+L1,producthunt.com/users/profiles/enrich/batch,Enrich a list of profile URLs with social links + tick status,profile_urls[],"people_enriched[{profile_url,display_name,username,tick_status,twitter_url,linkedin_url,website_url}]"
+L2,producthunt.com/database/people/export/csv,"End-to-end: gather all roles, enrich profiles, export a user-facing CSV database","launch_urls[],forum_thread_urls[],product_forum_urls[],max_comments_per_launch,max_threads_per_forum,max_replies_per_thread",producthunt_people.csv (+optional summary.json)
